@@ -1,0 +1,33 @@
+{
+  "x402Version": 1,
+  "error": "X-PAYMENT header is required",
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "3000",
+      "resource": "https://btc402.genesis402.com/blockcount",
+      "description": "Current Bitcoin mainnet block height",
+      "mimeType": "application/json",
+      "payTo": "0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB",
+      "maxTimeoutSeconds": 60,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2",
+        "attestation_available": true,
+        "ccip2_supported": true,
+        "ccip2_destination_selector": "15971525489660198786",
+        "ccip2_supported_chains": [
+          "base",
+          "ethereum",
+          "arbitrum",
+          "optimism",
+          "polygon",
+          "avalanche",
+          "bsc"
+        ]
+      }
+    }
+  ]
+}
