@@ -16,7 +16,15 @@ btc402 is a pay-per-call API gate operated by UnyKorn LLC. Since Ed25519 signing
 
 ## Check a record
 
+Run with `npx` directly from GitHub without cloning:
+
+```bash
+npx github:FTHTrading/btc402-verify db03f51b95bd74956f9337a0068de244018fa189c2037070db0c04d5f52515f4
 ```
+
+Or from a local checkout:
+
+```bash
 node bin/verify.mjs db03f51b95bd74956f9337a0068de244018fa189c2037070db0c04d5f52515f4
 ```
 
@@ -34,7 +42,19 @@ That digest is a self-test record from 2026-11-08 (a call UnyKorn paid to its ow
 
 A check that could not run (a server or the Base RPC did not answer) is marked `UNAVAILABLE` and never counts as a pass.
 
-Options: `--base URL` (default `https://btc402-api.genesis402.com`) and `--rpc URL` (default `https://mainnet.base.org`). You can also pass a saved record file instead of a digest.
+Options: `--base URL` (default `https://btc402-api.genesis402.com`) and `--rpc URL` (default `https://mainnet.base.org`). You can also pass a saved record file instead of a digest (`npx github:FTHTrading/btc402-verify path/to/file.json`).
+
+### GitHub Action
+
+Verify a btc402 digest or saved attestation JSON file in CI with `uses: FTHTrading/btc402-verify@main`:
+
+```yaml
+- uses: FTHTrading/btc402-verify@main
+  with:
+    target: db03f51b95bd74956f9337a0068de244018fa189c2037070db0c04d5f52515f4
+    # base_url: https://btc402-api.genesis402.com
+    # rpc_url: https://mainnet.base.org
+```
 
 ## What a valid record shows
 
