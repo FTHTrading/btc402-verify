@@ -72,7 +72,13 @@ test('addresses compare lowercase (checksummed record vs lowercase log)', () => 
 });
 
 test('hung RPC aborts on timeout and rejects (becomes UNAVAILABLE in the CLI)', async () => {
-  const hang = (url, init) => new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(init.signal.reason)));
+  const hang = (url, init) => new Promise((_, rej) => {
+    const keepAlive = setTimeout(() => {}, 5000);
+    init.signal.addEventListener('abort', () => {
+      clearTimeout(keepAlive);
+      rej(init.signal.reason);
+    });
+  });
   const t0 = Date.now();
   await assert.rejects(fetchUsdcTransfer(TX, { rpc: 'http://127.0.0.1:9', fetchImpl: hang, timeoutMs: 200 }), /timed out|TimeoutError/i);
   assert.ok(Date.now() - t0 < 3000);
