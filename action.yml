@@ -1,0 +1,32 @@
+name: UnyKorn btc402 Settlement Verifier
+description: Verify a btc402 signed attestation record and its Base USDC settlement from public data.
+inputs:
+  target:
+    description: Attestation digest (hex) or path to a saved attestation JSON file.
+    required: true
+  base_url:
+    description: Optional btc402 gate base URL override.
+    required: false
+    default: ''
+  rpc_url:
+    description: Optional Base JSON-RPC URL override.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Verify btc402 settlement record
+      shell: bash
+      env:
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_BASE_URL: ${{ inputs.base_url }}
+        INPUT_RPC_URL: ${{ inputs.rpc_url }}
+      run: |
+        args=("$INPUT_TARGET")
+        if [ -n "$INPUT_BASE_URL" ]; then
+          args+=("--base" "$INPUT_BASE_URL")
+        fi
+        if [ -n "$INPUT_RPC_URL" ]; then
+          args+=("--rpc" "$INPUT_RPC_URL")
+        fi
+        node "${{ github.action_path }}/bin/verify.mjs" "${args[@]}"

@@ -4,6 +4,23 @@
   "description": "Check a btc402 signed record and its Base USDC payment from public data.",
   "license": "MIT",
   "type": "module",
+  "homepage": "https://genesis402.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FTHTrading/btc402-verify.git"
+  },
+  "bin": {
+    "btc402-verify": "./bin/verify.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test"
   },
