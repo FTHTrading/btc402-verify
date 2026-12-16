@@ -25,6 +25,6 @@
     "test": "node --test"
   },
   "optionalDependencies": {
-    "viem": "2.58.10"
+    "viem": "2.58.13"
   }
 }
