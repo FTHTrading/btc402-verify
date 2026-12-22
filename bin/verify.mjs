@@ -11,11 +11,12 @@ for (let i = 0; i < args.length; i++) {
   if (args[i] === '--base' || args[i] === '--rpc') opts[args[i].slice(2)] = args[++i];
   else pos.push(args[i]);
 }
-const arg = pos[0];
+const help = pos.includes('--help') || pos.includes('-h');
+const arg = help ? undefined : pos[0];
 
 if (!arg || !opts.base || !opts.rpc) {
-  console.error('usage: node bin/verify.mjs <digest|file.json> [--base URL] [--rpc URL]');
-  process.exitCode = 2;
+  console.error('usage: btc402-verify <digest|file.json> [--base URL] [--rpc URL]');
+  process.exitCode = help ? 0 : 2;
 } else {
   const r = await runVerify({ ...(existsSync(arg) ? { file: arg } : { digest: arg }), base: opts.base, rpc: opts.rpc });
   console.log(r.lines.join('\n'));
