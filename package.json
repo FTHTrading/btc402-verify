@@ -10,7 +10,7 @@
     "url": "git+https://github.com/FTHTrading/btc402-verify.git"
   },
   "bin": {
-    "btc402-verify": "./bin/verify.mjs"
+    "btc402-verify": "bin/verify.mjs"
   },
   "files": [
     "bin/",
@@ -26,5 +26,15 @@
   },
   "optionalDependencies": {
     "viem": "2.58.10"
-  }
+  },
+  "author": "UnyKorn LLC",
+  "keywords": [
+    "btc402",
+    "x402",
+    "bitcoin",
+    "ed25519",
+    "verifier",
+    "usdc",
+    "base"
+  ]
 }
