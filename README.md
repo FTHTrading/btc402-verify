@@ -226,4 +226,4 @@ flowchart TD
 
 ## License
 
-MIT. Copyright (c) 2026 UnyKorn LLC.
+Copyright (c) 2026 UnyKorn LLC. All rights reserved, see [LICENSE](LICENSE).

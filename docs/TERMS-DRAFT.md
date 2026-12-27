@@ -44,4 +44,4 @@ For each paid call, the gate logs at least the payer address, the transaction, t
 
 Contact: via the UnyKorn contact page, {CONTACT_URL}.
 
-The software in this repository is covered separately by the MIT License (see LICENSE).
+The software in this repository is covered separately by its own LICENSE file.

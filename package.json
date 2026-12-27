@@ -2,7 +2,7 @@
   "name": "btc402-verify",
   "version": "0.1.0",
   "description": "Check a btc402 signed record and its Base USDC payment from public data.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "homepage": "https://genesis402.com",
   "repository": {
